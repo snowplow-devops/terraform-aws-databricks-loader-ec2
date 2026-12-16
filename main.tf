@@ -1,6 +1,6 @@
 locals {
   module_name    = "databricks-loader-ec2"
-  module_version = "0.3.2"
+  module_version = "0.3.4"
 
   app_name    = "rdb-loader-databricks"
   app_version = var.app_version
