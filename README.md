@@ -35,6 +35,12 @@ Normally, this module would be used as part of our [quick start guide](https://d
 See example below:
 
 ```hcl
+module "enriched_stream" {
+  source = "snowplow-devops/kinesis-stream/aws"
+
+  name = "enriched-stream"
+}
+
 # Note: This should be the same bucket that is used by the transformer to produce data to load
 module "s3_pipeline_bucket" {
   source = "snowplow-devops/s3-bucket/aws"
@@ -97,7 +103,7 @@ module "db_loader" {
   deltalake_catalog             = "<CATALOG>"
   deltalake_schema              = "<SCHEMA>"
   deltalake_host                = "<HOST>"
-  deltalake_port                = "<PORT>"
+  deltalake_port                = 443
   deltalake_http_path           = "<HTTP_PATH>"
   deltalake_auth_token          = "<AUTH_TOKEN>"
   databricks_aws_s3_bucket_name = module.s3_pipeline_bucket.id
